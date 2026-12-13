@@ -1,0 +1,15 @@
+{
+  "model": "A",
+  "epochs_completed": 12,
+  "best_validation_epoch": 12,
+  "best_validation_loss": 0.6155298352241516,
+  "training_seconds": 24.893869542999994,
+  "learning_rate": 0.001,
+  "seed": 2043,
+  "checkpoint": "checkpoints/A.keras",
+  "total_parameters": 25829,
+  "trainable_parameters": 25829,
+  "nontrainable_parameters": 0,
+  "dilated_second_conv": false,
+  "effective_second_kernel": 3
+}

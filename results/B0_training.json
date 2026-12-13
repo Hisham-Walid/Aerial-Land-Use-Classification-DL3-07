@@ -1,0 +1,13 @@
+{
+  "model": "B0",
+  "epochs_completed": 8,
+  "best_validation_epoch": 7,
+  "best_validation_loss": 0.04554661735892296,
+  "training_seconds": 19.764434007999995,
+  "learning_rate": 0.001,
+  "seed": 2043,
+  "checkpoint": "checkpoints/B0.keras",
+  "total_parameters": 2299141,
+  "trainable_parameters": 41157,
+  "nontrainable_parameters": 2257984
+}

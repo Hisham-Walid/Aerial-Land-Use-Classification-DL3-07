@@ -1,0 +1,102 @@
+{
+  "sample_selection": [
+    {
+      "category": "shared_correct",
+      "test_offset": 0,
+      "tfds_index": 9
+    },
+    {
+      "category": "shared_correct",
+      "test_offset": 2,
+      "tfds_index": 106
+    },
+    {
+      "category": "additional_example",
+      "test_offset": 1,
+      "tfds_index": 83
+    },
+    {
+      "category": "additional_example",
+      "test_offset": 3,
+      "tfds_index": 129
+    }
+  ],
+  "shared_sample_shortage": {
+    "shared_correct": 0,
+    "shared_incorrect": 2
+  },
+  "figures": [
+    {
+      "file": "figures/gradcam_A_shared_correct_9.png",
+      "tfds_index": 9,
+      "variant": "A",
+      "true_label": "golfcourse",
+      "predicted_label": "golfcourse",
+      "confidence": 0.6845852732658386,
+      "status": "CORRECT"
+    },
+    {
+      "file": "figures/gradcam_A_shared_correct_106.png",
+      "tfds_index": 106,
+      "variant": "A",
+      "true_label": "forest",
+      "predicted_label": "forest",
+      "confidence": 0.964328944683075,
+      "status": "CORRECT"
+    },
+    {
+      "file": "figures/gradcam_A_additional_example_83.png",
+      "tfds_index": 83,
+      "variant": "A",
+      "true_label": "forest",
+      "predicted_label": "denseresidential",
+      "confidence": 0.7243894934654236,
+      "status": "WRONG"
+    },
+    {
+      "file": "figures/gradcam_A_additional_example_129.png",
+      "tfds_index": 129,
+      "variant": "A",
+      "true_label": "golfcourse",
+      "predicted_label": "golfcourse",
+      "confidence": 0.4263632297515869,
+      "status": "CORRECT"
+    },
+    {
+      "file": "figures/gradcam_B1_shared_correct_9.png",
+      "tfds_index": 9,
+      "variant": "B1",
+      "true_label": "golfcourse",
+      "predicted_label": "golfcourse",
+      "confidence": 0.9999899864196777,
+      "status": "CORRECT"
+    },
+    {
+      "file": "figures/gradcam_B1_shared_correct_106.png",
+      "tfds_index": 106,
+      "variant": "B1",
+      "true_label": "forest",
+      "predicted_label": "forest",
+      "confidence": 0.9992573857307434,
+      "status": "CORRECT"
+    },
+    {
+      "file": "figures/gradcam_B1_additional_example_83.png",
+      "tfds_index": 83,
+      "variant": "B1",
+      "true_label": "forest",
+      "predicted_label": "forest",
+      "confidence": 0.9948880076408386,
+      "status": "CORRECT"
+    },
+    {
+      "file": "figures/gradcam_B1_additional_example_129.png",
+      "tfds_index": 129,
+      "variant": "B1",
+      "true_label": "golfcourse",
+      "predicted_label": "golfcourse",
+      "confidence": 0.9998517036437988,
+      "status": "CORRECT"
+    }
+  ]
+}

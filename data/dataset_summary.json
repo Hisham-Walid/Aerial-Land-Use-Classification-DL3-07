@@ -1,0 +1,41 @@
+{
+  "eligible_source_images": 500,
+  "eligible_source_bytes": 98288640,
+  "duplicate_sources_excluded": 0,
+  "dataset": "uc_merced",
+  "source_split": "train",
+  "team_seed": 2043,
+  "original_label_mapping": {
+    "5": "chaparral",
+    "6": "denseresidential",
+    "7": "forest",
+    "8": "freeway",
+    "9": "golfcourse"
+  },
+  "image_size": [
+    96,
+    96,
+    3
+  ],
+  "selected_image_bytes_original": 98288640,
+  "resized_float32_bytes": 55296000,
+  "selected_class_counts": {
+    "8": 100,
+    "5": 100,
+    "9": 100,
+    "7": 100,
+    "6": 100
+  },
+  "split_counts": {
+    "train": 300,
+    "test": 100,
+    "val": 100
+  },
+  "near_duplicate_candidates": 4,
+  "near_duplicate_contact_sheets": 1,
+  "manual_near_duplicate_audit_required": true,
+  "tfds_version": "2.0.0",
+  "tfds_citation": "@InProceedings{Nilsback08,\n   author = \"Yang, Yi and Newsam, Shawn\",\n   title = \"Bag-Of-Visual-Words and Spatial Extensions for Land-Use Classification\",\n   booktitle = \"ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (ACM GIS)\",\n   year = \"2010\",\n}",
+  "tfds_homepage": "http://weegee.vision.ucmerced.edu/datasets/landuse.html",
+  "license_note": "Review dataset terms and cite original dataset paper; TFDS may not supply a license field."
+}

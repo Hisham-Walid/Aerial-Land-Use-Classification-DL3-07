@@ -1,0 +1,1183 @@
+{
+  "data": "100 locked held-out test images, 20 per class",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "processor": "",
+    "tensorflow": "2.22.0",
+    "tensorflow_datasets": "4.9.10",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "seed": 2043,
+    "gpu_devices": [],
+    "generated_utc": "2026-12-13T21:04:24.396087+00:00"
+  },
+  "model_results": {
+    "A": {
+      "training": {
+        "model": "A",
+        "epochs_completed": 12,
+        "best_validation_epoch": 12,
+        "best_validation_loss": 0.6155298352241516,
+        "training_seconds": 24.893869542999994,
+        "learning_rate": 0.001,
+        "seed": 2043,
+        "checkpoint": "checkpoints/A.keras",
+        "total_parameters": 25829,
+        "trainable_parameters": 25829,
+        "nontrainable_parameters": 0,
+        "dilated_second_conv": false,
+        "effective_second_kernel": 3
+      },
+      "views": {
+        "clean": {
+          "accuracy": 0.74,
+          "macro_f1": 0.7249206349206349,
+          "confusion": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              18,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              17,
+              2,
+              0
+            ],
+            [
+              4,
+              6,
+              0,
+              7,
+              3
+            ],
+            [
+              0,
+              0,
+              3,
+              5,
+              12
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1-score": 0.8888888888888888,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 0.72,
+              "recall": 0.9,
+              "f1-score": 0.8,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.85,
+              "recall": 0.85,
+              "f1-score": 0.85,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 0.4666666666666667,
+              "recall": 0.35,
+              "f1-score": 0.4,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.8,
+              "recall": 0.6,
+              "f1-score": 0.6857142857142857,
+              "support": 20.0
+            },
+            "accuracy": 0.74,
+            "macro avg": {
+              "precision": 0.7273333333333334,
+              "recall": 0.74,
+              "f1-score": 0.7249206349206349,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.7273333333333334,
+              "recall": 0.74,
+              "f1-score": 0.724920634920635,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100
+        },
+        "blur": {
+          "accuracy": 0.71,
+          "macro_f1": 0.7118233082706766,
+          "confusion": [
+            [
+              17,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              11,
+              1,
+              7,
+              0
+            ],
+            [
+              0,
+              1,
+              15,
+              0,
+              4
+            ],
+            [
+              2,
+              0,
+              0,
+              11,
+              7
+            ],
+            [
+              0,
+              0,
+              2,
+              1,
+              17
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.85,
+              "recall": 0.85,
+              "f1-score": 0.85,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 0.9166666666666666,
+              "recall": 0.55,
+              "f1-score": 0.6875,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.8333333333333334,
+              "recall": 0.75,
+              "f1-score": 0.7894736842105263,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 0.5,
+              "recall": 0.55,
+              "f1-score": 0.5238095238095238,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.6071428571428571,
+              "recall": 0.85,
+              "f1-score": 0.7083333333333334,
+              "support": 20.0
+            },
+            "accuracy": 0.71,
+            "macro avg": {
+              "precision": 0.7414285714285714,
+              "recall": 0.7100000000000001,
+              "f1-score": 0.7118233082706766,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.7414285714285714,
+              "recall": 0.71,
+              "f1-score": 0.7118233082706767,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 3.0000000000000027,
+          "macro_f1_drop_pp": 1.3097326649958219
+        },
+        "grayscale": {
+          "accuracy": 0.57,
+          "macro_f1": 0.5069993069993071,
+          "confusion": [
+            [
+              0,
+              14,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              14,
+              2,
+              0
+            ],
+            [
+              0,
+              7,
+              1,
+              8,
+              4
+            ],
+            [
+              0,
+              0,
+              4,
+              1,
+              15
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 0.4444444444444444,
+              "recall": 1.0,
+              "f1-score": 0.6153846153846154,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.7368421052631579,
+              "recall": 0.7,
+              "f1-score": 0.717948717948718,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 0.47058823529411764,
+              "recall": 0.4,
+              "f1-score": 0.43243243243243246,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.7894736842105263,
+              "recall": 0.75,
+              "f1-score": 0.7692307692307693,
+              "support": 20.0
+            },
+            "accuracy": 0.57,
+            "macro avg": {
+              "precision": 0.4882696938424493,
+              "recall": 0.5700000000000001,
+              "f1-score": 0.5069993069993071,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.4882696938424493,
+              "recall": 0.57,
+              "f1-score": 0.5069993069993071,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 17.000000000000004,
+          "macro_f1_drop_pp": 21.79213279213278
+        }
+      },
+      "latency": {
+        "mean_ms": 8.534987419999425,
+        "median_ms": 8.389980499984517,
+        "std_ms": 0.6475920544130344,
+        "iterations": 100,
+        "warmup": 10,
+        "device": "CPU:0"
+      }
+    },
+    "A-D": {
+      "training": {
+        "model": "A-D",
+        "epochs_completed": 12,
+        "best_validation_epoch": 11,
+        "best_validation_loss": 0.7270540595054626,
+        "training_seconds": 23.48606455699999,
+        "learning_rate": 0.001,
+        "seed": 2043,
+        "checkpoint": "checkpoints/A-D.keras",
+        "total_parameters": 25829,
+        "trainable_parameters": 25829,
+        "nontrainable_parameters": 0,
+        "dilated_second_conv": true,
+        "effective_second_kernel": 5
+      },
+      "views": {
+        "clean": {
+          "accuracy": 0.65,
+          "macro_f1": 0.6458003934599679,
+          "confusion": [
+            [
+              19,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              5,
+              11,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              1,
+              16,
+              2,
+              1
+            ],
+            [
+              1,
+              4,
+              0,
+              11,
+              4
+            ],
+            [
+              0,
+              0,
+              3,
+              9,
+              8
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.76,
+              "recall": 0.95,
+              "f1-score": 0.8444444444444444,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 0.6875,
+              "recall": 0.55,
+              "f1-score": 0.6111111111111112,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.8421052631578947,
+              "recall": 0.8,
+              "f1-score": 0.8205128205128205,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 0.4074074074074074,
+              "recall": 0.55,
+              "f1-score": 0.46808510638297873,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.6153846153846154,
+              "recall": 0.4,
+              "f1-score": 0.48484848484848486,
+              "support": 20.0
+            },
+            "accuracy": 0.65,
+            "macro avg": {
+              "precision": 0.6624794571899835,
+              "recall": 0.6499999999999999,
+              "f1-score": 0.6458003934599679,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.6624794571899835,
+              "recall": 0.65,
+              "f1-score": 0.645800393459968,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100
+        },
+        "blur": {
+          "accuracy": 0.6,
+          "macro_f1": 0.5904797708557107,
+          "confusion": [
+            [
+              17,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              1,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              1,
+              4
+            ],
+            [
+              1,
+              0,
+              0,
+              9,
+              10
+            ],
+            [
+              0,
+              0,
+              2,
+              3,
+              15
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.85,
+              "recall": 0.85,
+              "f1-score": 0.85,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1-score": 0.3333333333333333,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.8333333333333334,
+              "recall": 0.75,
+              "f1-score": 0.7894736842105263,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 0.3103448275862069,
+              "recall": 0.45,
+              "f1-score": 0.3673469387755102,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.5172413793103449,
+              "recall": 0.75,
+              "f1-score": 0.6122448979591837,
+              "support": 20.0
+            },
+            "accuracy": 0.6,
+            "macro avg": {
+              "precision": 0.7021839080459771,
+              "recall": 0.6,
+              "f1-score": 0.5904797708557107,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.7021839080459771,
+              "recall": 0.6,
+              "f1-score": 0.5904797708557107,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 5.000000000000004,
+          "macro_f1_drop_pp": 5.532062260425718
+        },
+        "grayscale": {
+          "accuracy": 0.58,
+          "macro_f1": 0.5242763772175537,
+          "confusion": [
+            [
+              0,
+              7,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              13,
+              4,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              11,
+              6
+            ],
+            [
+              0,
+              0,
+              3,
+              1,
+              16
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 0.5806451612903226,
+              "recall": 0.9,
+              "f1-score": 0.7058823529411765,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.8125,
+              "recall": 0.65,
+              "f1-score": 0.7222222222222222,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 0.3548387096774194,
+              "recall": 0.55,
+              "f1-score": 0.43137254901960786,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.7272727272727273,
+              "recall": 0.8,
+              "f1-score": 0.7619047619047619,
+              "support": 20.0
+            },
+            "accuracy": 0.58,
+            "macro avg": {
+              "precision": 0.4950513196480939,
+              "recall": 0.5800000000000001,
+              "f1-score": 0.5242763772175537,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.49505131964809385,
+              "recall": 0.58,
+              "f1-score": 0.5242763772175537,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 7.000000000000006,
+          "macro_f1_drop_pp": 12.152401624241415
+        }
+      },
+      "latency": {
+        "mean_ms": 9.212957340000969,
+        "median_ms": 9.035304500002894,
+        "std_ms": 0.6558476466711726,
+        "iterations": 100,
+        "warmup": 10,
+        "device": "CPU:0"
+      }
+    },
+    "B0": {
+      "training": {
+        "model": "B0",
+        "epochs_completed": 8,
+        "best_validation_epoch": 7,
+        "best_validation_loss": 0.04554661735892296,
+        "training_seconds": 19.764434007999995,
+        "learning_rate": 0.001,
+        "seed": 2043,
+        "checkpoint": "checkpoints/B0.keras",
+        "total_parameters": 2299141,
+        "trainable_parameters": 41157,
+        "nontrainable_parameters": 2257984
+      },
+      "views": {
+        "clean": {
+          "accuracy": 0.99,
+          "macro_f1": 0.9899937460913071,
+          "confusion": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.9523809523809523,
+              "recall": 1.0,
+              "f1-score": 0.975609756097561,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 1.0,
+              "recall": 0.95,
+              "f1-score": 0.9743589743589743,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 0.99,
+            "macro avg": {
+              "precision": 0.9904761904761905,
+              "recall": 0.99,
+              "f1-score": 0.9899937460913071,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.9904761904761905,
+              "recall": 0.99,
+              "f1-score": 0.9899937460913071,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100
+        },
+        "blur": {
+          "accuracy": 0.98,
+          "macro_f1": 0.9799874921826142,
+          "confusion": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.9523809523809523,
+              "recall": 1.0,
+              "f1-score": 0.975609756097561,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 0.9523809523809523,
+              "recall": 1.0,
+              "f1-score": 0.975609756097561,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 1.0,
+              "recall": 0.95,
+              "f1-score": 0.9743589743589743,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 1.0,
+              "recall": 0.95,
+              "f1-score": 0.9743589743589743,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 0.98,
+            "macro avg": {
+              "precision": 0.980952380952381,
+              "recall": 0.9800000000000001,
+              "f1-score": 0.9799874921826142,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.980952380952381,
+              "recall": 0.98,
+              "f1-score": 0.979987492182614,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 1.0000000000000009,
+          "macro_f1_drop_pp": 1.000625390869292
+        },
+        "grayscale": {
+          "accuracy": 0.93,
+          "macro_f1": 0.9287588380611635,
+          "confusion": [
+            [
+              19,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              15,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.8260869565217391,
+              "recall": 0.95,
+              "f1-score": 0.8837209302325582,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 0.9375,
+              "recall": 0.75,
+              "f1-score": 0.8333333333333334,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 1.0,
+              "recall": 0.95,
+              "f1-score": 0.9743589743589743,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1-score": 0.9523809523809523,
+              "support": 20.0
+            },
+            "accuracy": 0.93,
+            "macro avg": {
+              "precision": 0.9345355731225297,
+              "recall": 0.93,
+              "f1-score": 0.9287588380611635,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.9345355731225297,
+              "recall": 0.93,
+              "f1-score": 0.9287588380611638,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 5.999999999999995,
+          "macro_f1_drop_pp": 6.123490803014353
+        }
+      },
+      "latency": {
+        "mean_ms": 97.96088615999736,
+        "median_ms": 93.440701999981,
+        "std_ms": 10.69383072201697,
+        "iterations": 100,
+        "warmup": 10,
+        "device": "CPU:0"
+      }
+    },
+    "B1": {
+      "training": {
+        "model": "B1",
+        "epochs_completed": 4,
+        "best_validation_epoch": 2,
+        "best_validation_loss": 0.04516824707388878,
+        "training_seconds": 14.372015727000019,
+        "learning_rate": 1e-05,
+        "seed": 2043,
+        "checkpoint": "checkpoints/B1.keras",
+        "total_parameters": 2299141,
+        "trainable_parameters": 1236037,
+        "nontrainable_parameters": 1063104,
+        "initialized_from": "B0.keras",
+        "kernel_checked": "Conv_1"
+      },
+      "views": {
+        "clean": {
+          "accuracy": 0.99,
+          "macro_f1": 0.9899937460913071,
+          "confusion": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.9523809523809523,
+              "recall": 1.0,
+              "f1-score": 0.975609756097561,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 1.0,
+              "recall": 0.95,
+              "f1-score": 0.9743589743589743,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 0.99,
+            "macro avg": {
+              "precision": 0.9904761904761905,
+              "recall": 0.99,
+              "f1-score": 0.9899937460913071,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.9904761904761905,
+              "recall": 0.99,
+              "f1-score": 0.9899937460913071,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100
+        },
+        "blur": {
+          "accuracy": 0.99,
+          "macro_f1": 0.9899937460913071,
+          "confusion": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.9523809523809523,
+              "recall": 1.0,
+              "f1-score": 0.975609756097561,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 1.0,
+              "recall": 0.95,
+              "f1-score": 0.9743589743589743,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 0.99,
+            "macro avg": {
+              "precision": 0.9904761904761905,
+              "recall": 0.99,
+              "f1-score": 0.9899937460913071,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.9904761904761905,
+              "recall": 0.99,
+              "f1-score": 0.9899937460913071,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 0.0,
+          "macro_f1_drop_pp": 0.0
+        },
+        "grayscale": {
+          "accuracy": 0.95,
+          "macro_f1": 0.9483687044662655,
+          "confusion": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              15,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "per_class": {
+            "chaparral": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1-score": 0.9090909090909091,
+              "support": 20.0
+            },
+            "denseresidential": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "forest": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1-score": 0.8571428571428571,
+              "support": 20.0
+            },
+            "freeway": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "golfcourse": {
+              "precision": 0.9523809523809523,
+              "recall": 1.0,
+              "f1-score": 0.975609756097561,
+              "support": 20.0
+            },
+            "accuracy": 0.95,
+            "macro avg": {
+              "precision": 0.9571428571428571,
+              "recall": 0.95,
+              "f1-score": 0.9483687044662655,
+              "support": 100.0
+            },
+            "weighted avg": {
+              "precision": 0.9571428571428572,
+              "recall": 0.95,
+              "f1-score": 0.9483687044662655,
+              "support": 100.0
+            }
+          },
+          "num_samples": 100,
+          "accuracy_drop_pp": 4.0000000000000036,
+          "macro_f1_drop_pp": 4.162504162504154
+        }
+      },
+      "latency": {
+        "mean_ms": 94.1798909799985,
+        "median_ms": 93.34750450000229,
+        "std_ms": 2.539884575726413,
+        "iterations": 100,
+        "warmup": 10,
+        "device": "CPU:0"
+      }
+    }
+  }
+}

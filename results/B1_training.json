@@ -1,0 +1,15 @@
+{
+  "model": "B1",
+  "epochs_completed": 4,
+  "best_validation_epoch": 2,
+  "best_validation_loss": 0.04516824707388878,
+  "training_seconds": 14.372015727000019,
+  "learning_rate": 1e-05,
+  "seed": 2043,
+  "checkpoint": "checkpoints/B1.keras",
+  "total_parameters": 2299141,
+  "trainable_parameters": 1236037,
+  "nontrainable_parameters": 1063104,
+  "initialized_from": "B0.keras",
+  "kernel_checked": "Conv_1"
+}

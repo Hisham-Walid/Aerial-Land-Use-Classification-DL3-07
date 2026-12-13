@@ -1,0 +1,13 @@
+Layer,Output shape,Kernel/stride/padding/dilation,Parameters
+Input,96x96x3,-,0
+Conv 16,96x96x16,"3x3, stride=1, SAME, d=1",448
+Pool 1,48x48x16,"2x2, stride=2",0
+Conv 32,48x48x32,"3x3, stride=1, SAME, d=1",4640
+Pool 2,24x24x32,"2x2, stride=2",0
+Conv 64,24x24x64,"3x3, stride=1, SAME, d=1",18496
+Pool 3,12x12x64,"2x2, stride=2",0
+Global Average Pool,64,-,0
+Dense 32,32,-,2080
+Dropout 0.2,32,-,0
+Dense 5 softmax,5,-,165
+TOTAL,,,25829

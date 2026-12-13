@@ -1,0 +1,17 @@
+{
+  "layer_name": "Conv_1",
+  "frobenius_weight_change": 0.04447713866829872,
+  "weight_shape": [
+    1,
+    1,
+    320,
+    1280
+  ],
+  "before_norm": 18.716928482055664,
+  "after_norm": 18.718429565429688,
+  "tolerance": 1e-10,
+  "backbone_last_20_unfrozen_except_batchnorm": true,
+  "b0_trainable_params": 41157,
+  "b1_trainable_params": 1236037,
+  "b1_nontrainable_params": 1063104
+}

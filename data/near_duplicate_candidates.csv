@@ -1,0 +1,5 @@
+index_a,index_b,split_a,split_b,class_a,class_b,dhash_hamming_distance
+209,798,train,test,freeway,freeway,5
+209,1805,train,test,freeway,freeway,3
+1041,1805,train,test,freeway,freeway,5
+1145,1805,train,test,freeway,freeway,4
