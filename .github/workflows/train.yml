@@ -21,7 +21,25 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
-      - run: python run_experiment.py --stage all
+      - name: Download verified UC Merced archive from TorchGeo mirror
+        run: |
+          curl --fail --location --connect-timeout 20 --max-time 300 --retry 2 -o /tmp/UCMerced_LandUse.zip https://huggingface.co/datasets/torchgeo/ucmerced/resolve/7c5ef3454d9b1cccfa7ccde0c01fc8f00a45909a/UCMerced_LandUse.zip
+          echo '06c539ef28703a58fb07bd2837991ac7c48b813b00bb12ac197efd813a18daeb  /tmp/UCMerced_LandUse.zip' | sha256sum -c -
+      - name: Run experiment using verified archive
+        run: |
+          python -u - <<'PY'
+          from tensorflow_datasets.image_classification import uc_merced
+          import tensorflow_datasets as tfds
+          original = uc_merced._ZIP_URL
+          original_download = tfds.download.DownloadManager.download_and_extract
+          def download_and_extract(self, url_or_urls):
+              if url_or_urls == original:
+                  return self.extract('/tmp/UCMerced_LandUse.zip')
+              return original_download(self, url_or_urls)
+          tfds.download.DownloadManager.download_and_extract = download_and_extract
+          import run_experiment
+          run_experiment.main()
+          PY
       - uses: actions/upload-artifact@v4
         if: success()
         with:
