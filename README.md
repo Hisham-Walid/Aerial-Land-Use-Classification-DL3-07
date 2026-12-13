@@ -4,7 +4,7 @@
 
 A controlled five-class comparison of scratch convolutional networks, a dilated-CNN ablation, and frozen versus fine-tuned ImageNet MobileNetV2. The study uses **UC Merced Land Use** images, original **label IDs 5, 6, 7, 8, 9** and assignment **seed 2043**. It reports real held-out results and explanations—never invented scores.
 
-> **Current status of the source-only repository:** implementation and tests are provided. **Model training and evaluation must run on a machine with TensorFlow and the UC Merced dataset**, for example Google Colab with a GPU. No trained accuracy numbers or checkpoints are included until a real run is completed. The report draft is generated *only after* measured evaluations exist.
+> **Current status:** All four models were trained and evaluated successfully on GitHub Actions (Linux CPU, Python 3.11). Measured results and figures are committed. VS Code is the local development option; Google Colab was not used for the reported experiment.
 
 ## Team
 
@@ -38,17 +38,33 @@ A controlled five-class comparison of scratch convolutional networks, a dilated-
 | Explainability | A and B1 Grad-CAM, ideally paired two correct + two incorrect examples |
 | Runtime | mean CPU single-image prediction time, ≥100 trials after warm-up |
 
-## Quick start — Google Colab (recommended)
+## Results and execution
 
-1. Upload the repository files into a Colab working directory **or clone this repository** using the URL for your GitHub account. Private repositories require your GitHub authentication.
-2. Open a terminal in that directory and run:
+| Model | Clean accuracy | Macro F1 | Blur accuracy | Grayscale accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| A | 74% | 72.49% | 71% | 57% |
+| A-D | 65% | 64.58% | 60% | 58% |
+| B0 | 99% | 99.00% | 98% | 93% |
+| B1 | 99% | 99.00% | 99% | 95% |
 
-```bash
-pip install -r requirements.txt
+See [final report](report/FINAL_REPORT.md), [full results](results/full_results.json), and [successful workflow run](../../actions/runs/49163198480). B1 offers the best measured robustness; A has lower CPU latency.
+
+### Reproduce using GitHub Actions (verified)
+
+Open Actions → Train and evaluate DL3-07 → Run workflow. The workflow downloads a checksum-verified UC Merced mirror, trains and evaluates the models, and uploads an artifact containing checkpoints. It also commits measured outputs to the repository. Download the existing run artifact if you only need the trained weights; no retraining is necessary while it remains available.
+
+### Local development in VS Code (Windows)
+
+Open the repository folder in VS Code, select Python 3.11, and open a Command Prompt terminal:
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
 python run_experiment.py --stage all
 ```
 
-The first run downloads UC Merced and MobileNetV2 ImageNet weights. If using Colab, set **Runtime → Change runtime type → GPU** before running. Data is loaded from the official TensorFlow Datasets source. Training is also supported on CPU but will be slower. The code creates the 500-image manifest, trains four models for the fixed budget, measures the held-out test and robustness views, saves figures, and generates an evidence-based Markdown report draft.
+Local execution has not been verified on the team's Windows laptop. The default dataset server previously timed out in CI; if it fails locally, use the verified GitHub Actions workflow instead. CPU execution does not require CUDA. The first run also downloads ImageNet weights.
 
 ### Alternatively run one stage at a time
 
@@ -66,7 +82,7 @@ Notebook equivalents are in `notebooks/` and execute the same official Python mo
 
 `data/split_manifest.csv` is generated once on the first data run. It contains source TFDS enumeration indices, old/new labels, class names, image dimensions, SHA-256 checksums and split assignments. Subsequent data runs reuse the same manifest and **verify that the original dataset image bytes have not changed**. The split is always class-balanced. If the source version/order changes, the loader raises an error instead of silently changing the test set.
 
-The loader removes duplicate source hashes before sampling and flags cross-split perceptual-hash candidates for manual review in `data/near_duplicate_candidates.csv`, with `data/near_duplicate_contact_sheet_*.png` for visual inspection. **A human must inspect candidate pairs before declaring the split free of visually apparent near-duplicates**. If duplicates reduce a class below the required quota, seek instructor approval; do not secretly change the sampling scheme. Source-image payload, resized-image payload, source citation and dataset sizes are recorded in `data/dataset_summary.json`.
+The loader removes duplicate source hashes before sampling and flags cross-split perceptual-hash candidates for manual review in `data/near_duplicate_candidates.csv`, with `data/near_duplicate_contact_sheet_*.png` for visual inspection. Four flagged freeway pairs were visually reviewed; no identical pair was apparent, but geographic overlap cannot be ruled out. See the final report. If duplicates reduce a class below the required quota, seek instructor approval; do not secretly change the sampling scheme. Source-image payload, resized-image payload, source citation and dataset sizes are recorded in `data/dataset_summary.json`.
 
 **Do not run `--force-data` after any training.** That option is for starting a fresh experiment from zero; if used, all checkpoints and metrics must be regenerated.
 
@@ -94,7 +110,7 @@ Aerial-Land-Use-Classification-DL3-07/
 │   ├── gradcam.py
 │   └── report_generator.py
 ├── tests/test_math_reference.py
-├── .github/workflows/code-quality.yml
+├── .github/workflows/train.yml    # verified automated training
 ├── data/
 │   ├── split_manifest.csv         # generated, commit to reproduce chosen images
 │   ├── dataset_summary.json       # generated metadata + citation
@@ -108,10 +124,11 @@ Aerial-Land-Use-Classification-DL3-07/
 ├── figures/                       # learning curves, 5x5 matrices, Grad-CAM overlays
 └── report/
     ├── REPORT_TEMPLATE.md         # required analysis checklist
-    └── technical_report_draft.md  # generated from REAL metrics after full run
+    ├── technical_report_draft.md  # generated from measured metrics
+    └── FINAL_REPORT.md            # reviewed report
 ```
 
-**GitHub submission:** commit `data/split_manifest.csv`, `data/dataset_summary.json`, generated `results/*.csv`, `results/*.json`, and `figures/*.png` after training. `.keras` checkpoints and `.npz` preprocessed input are large and excluded by default; include the reproducible procedure given above or provide checkpoint links separately if your instructor requests them. Do not publish the 500 original dataset images.
+**GitHub submission:** the successful workflow committed `data/split_manifest.csv`, `data/dataset_summary.json`, generated `results/*.csv`, `results/*.json`, and `figures/*.png` after training. `.keras` checkpoints and `.npz` preprocessed input are large and excluded by default; include the reproducible procedure given above or provide checkpoint links separately if your instructor requests them. Do not publish the 500 original dataset images.
 
 ## What the four models test
 
@@ -142,14 +159,14 @@ Run those before training. Run `python run_experiment.py --stage all` for scient
 
 ### Pre-submission checklist
 
-- [ ] Run all four conditions on the **same manifest** and fixed budget.
-- [ ] Visually review any potential cross-split duplicate images (manual check).
-- [ ] Confirm 5 class names printed from TFDS and verify 60/20/20 per class.
-- [ ] Confirm A and A-D each have 25,829 parameters and identical shapes.
-- [ ] Verify fine-tuning weight delta > tolerance and BatchNorm frozen.
-- [ ] Include full 100-test-image clean/blur/gray tables, confusion matrices and curves.
+- [x] Run all four conditions on the **same manifest** and fixed budget.
+- [x] Visually review any potential cross-split duplicate images (manual check).
+- [x] Confirm 5 class names printed from TFDS and verify 60/20/20 per class.
+- [x] Confirm A and A-D each have 25,829 parameters and identical shapes.
+- [x] Verify fine-tuning weight delta > tolerance and BatchNorm frozen.
+- [x] Include full 100-test-image clean/blur/gray tables, confusion matrices and curves.
 - [ ] Include CPU inference timing and 4–6-page final report.
-- [ ] Replace report interpretation TODOs with **actual class-level error analysis**.
+- [x] Replace report interpretation TODOs with **actual class-level error analysis**.
 - [ ] Each teammate reviews their own role and the other model family for discussion.
 
 ## Sources and attribution
@@ -160,4 +177,4 @@ Run those before training. Run `python run_experiment.py --stage all` for scient
 - Selvaraju, R. R. et al. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization*, ICCV.
 - TensorFlow transfer learning guide: https://www.tensorflow.org/guide/keras/transfer_learning.
 
-The implementation was prepared with AI coding assistance and must be inspected, executed and interpreted by the named students. **No training metrics are claimed until the experiment is actually run.**
+The implementation was prepared with AI coding assistance and must be inspected, executed and interpreted by the named students. The reported metrics come from successful GitHub Actions run 4.
