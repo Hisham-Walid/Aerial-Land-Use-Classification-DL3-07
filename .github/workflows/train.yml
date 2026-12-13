@@ -7,7 +7,7 @@ on:
       - 'requirements.txt'
       - 'src/**'
 permissions:
-  contents: read
+  contents: write
 jobs:
   experiment:
     runs-on: ubuntu-latest
@@ -49,4 +49,14 @@ jobs:
             figures/
             report/
             checkpoints/
-            data/split_manifest.csv
+            data/*.csv
+            data/*.json
+            data/*.png
+
+      - name: Preserve measured results and audit evidence in repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f results/ figures/ report/technical_report_draft.md data/*.csv data/*.json data/*.png
+          git diff --cached --quiet || git commit -m "Preserve measured experiment results and duplicate audit evidence"
+          git push origin HEAD:main
